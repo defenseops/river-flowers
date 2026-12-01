@@ -104,11 +104,18 @@
     </section>
   </div>
   <div class="sr-only" id="announcement" aria-live="polite"></div>
+  <audio id="flowerMusic" src="river-flows-in-you.mp3" autoplay preload="auto" playsinline></audio>
   <script>
     const backdrop = document.getElementById('noteBackdrop');
     const noteText = document.getElementById('noteText');
     const closeButton = document.getElementById('closeNote');
     let lastFocus;
+    const flowerMusic = document.getElementById('flowerMusic');
+    async function startMusic() {
+      try { await flowerMusic.play(); }
+      catch { /* The browser may wait for the visitor's first gesture. */ }
+    }
+    document.addEventListener('pointerdown', () => { if (flowerMusic.paused) startMusic(); }, { once:true });
     function showNote(text, trigger) {
       lastFocus = trigger;
       noteText.textContent = text;
@@ -130,6 +137,7 @@
     closeButton.addEventListener('click', closeNote);
     backdrop.addEventListener('click', event => { if (event.target === backdrop) closeNote(); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && backdrop.classList.contains('open')) closeNote(); });
+    startMusic();
   </script>
 </body>
 </html>
