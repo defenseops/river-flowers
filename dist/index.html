@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff5f3">
+  <meta name="description" content="Нежный цветок, у каждого лепестка которого есть признание.">
+  <title>Цветок для тебя</title>
+  <style>
+    :root { color-scheme:light; --wine:#51213b; --rose:#e54878; --green:#57906e; }
+    * { box-sizing:border-box; }
+    html,body { min-height:100%; margin:0; }
+    body { min-height:100svh; overflow-x:hidden; overflow-y:auto; color:var(--wine); font-family:ui-serif,Georgia,"Times New Roman",serif; background:radial-gradient(ellipse at 50% 40%,#fffdf8 0%,#fff1f3 45%,#eee9fb 100%); }
+    .page { position:relative; min-height:100svh; display:grid; place-items:center; padding:28px 20px; isolation:isolate; }
+    .page::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.55; background-image:radial-gradient(2px 2px at 12% 20%,#db8da8 99%,transparent),radial-gradient(1.5px 1.5px at 82% 16%,#d5a66c 99%,transparent),radial-gradient(1.5px 1.5px at 75% 75%,#c88aa4 99%,transparent),radial-gradient(2px 2px at 22% 80%,#d5a66c 99%,transparent),radial-gradient(1.5px 1.5px at 91% 48%,#bd90b7 99%,transparent); background-size:350px 350px; animation:glimmer 6s ease-in-out infinite alternate; }
+    .glow { position:absolute; width:min(75vw,630px); aspect-ratio:1; border-radius:50%; z-index:-1; background:#f2a8c433; filter:blur(60px); animation:breath 6s ease-in-out infinite; }
+    .card { width:min(100%,580px); min-height:710px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; padding:34px 18px 28px; }
+    .eyebrow { margin:0 0 6px; color:#b05a7a; font:600 11px/1.5 ui-sans-serif,system-ui,sans-serif; letter-spacing:.27em; text-transform:uppercase; animation:softIn .8s ease-out .15s both; }
+    h1 { margin:0; color:#51213b; font-size:clamp(36px,8vw,62px); font-weight:400; letter-spacing:-.045em; line-height:1.02; animation:softIn .9s ease-out .3s both; }
+    .intro { max-width:370px; margin:13px 0 0; color:#815c70; font:400 15px/1.7 ui-sans-serif,system-ui,sans-serif; animation:softIn .9s ease-out .45s both; }
+    .flower-stage { width:min(100%,390px); height:400px; position:relative; margin:7px 0 0; }
+    .flower-stage::before { content:""; position:absolute; left:50%; top:33%; width:260px; height:260px; transform:translate(-50%,-50%); border:1px solid #d89bb12b; border-radius:50%; box-shadow:0 0 0 18px #fff4f42b,0 0 0 38px #fff4f42b; }
+    .stem { position:absolute; left:calc(50% - 3px); top:48%; width:6px; height:43%; border-radius:100%; transform:rotate(4deg); transform-origin:top; background:linear-gradient(90deg,#508261,#8dc58f 55%,#437253); box-shadow:0 3px 12px #46795733; animation:stemGrow 1.05s cubic-bezier(.2,.7,.2,1) .3s both; }
+    .leaf { position:absolute; width:64px; height:30px; background:linear-gradient(145deg,#98c99b,#4f8b62); border-radius:100% 0 100% 0; box-shadow:0 3px 10px #44714e22; transform:scale(0); animation:leafOpen .55s cubic-bezier(.2,.9,.2,1.1) 1.05s forwards; }
+    .leaf.left { left:calc(50% - 59px); top:69%; transform-origin:100% 100%; rotate:-13deg; }
+    .leaf.right { left:calc(50% - 3px); top:77%; transform-origin:0 100%; rotate:18deg; animation-delay:1.2s; }
+    .petals { position:absolute; inset:0; }
+    .petal { --r:0deg; --delay:0s; position:absolute; left:50%; top:48%; width:78px; height:142px; margin:-135px 0 0 -39px; padding:0; border:1px solid #fff9f1a8; border-radius:52% 52% 47% 47% / 60% 60% 41% 41%; transform-origin:50% 95%; transform:rotate(var(--r)) scale(.03); opacity:0; cursor:pointer; background:linear-gradient(155deg,#ffe5d4 3%,#f795a9 50%,#d9487d 100%); box-shadow:inset 6px 8px 20px #fff8e877,inset -5px -10px 20px #a8265733,0 8px 18px #b1456a20; animation:petalBloom 1.05s cubic-bezier(.16,.78,.25,1.18) var(--delay) both; transition:filter .25s; -webkit-tap-highlight-color:transparent; }
+    .petal:nth-child(2n) { background:linear-gradient(155deg,#fff0d9 0%,#f8b0a8 47%,#da5b85 100%); }
+    .petal:nth-child(3n) { background:linear-gradient(155deg,#fce2eb 0%,#eb8db1 48%,#bd5088 100%); }
+    .petal:nth-child(4n) { background:linear-gradient(155deg,#fff1dc 0%,#f7c29e 48%,#df7c82 100%); }
+    .petal:hover { filter:brightness(1.08) saturate(1.08); }
+    .petal:focus-visible,.heart-center:focus-visible,.close:focus-visible { outline:3px solid #9d4267; outline-offset:5px; }
+    .petal:nth-child(1) { --r:0deg; --delay:.48s; }
+    .petal:nth-child(2) { --r:45deg; --delay:.59s; }
+    .petal:nth-child(3) { --r:90deg; --delay:.70s; }
+    .petal:nth-child(4) { --r:135deg; --delay:.81s; }
+    .petal:nth-child(5) { --r:180deg; --delay:.92s; }
+    .petal:nth-child(6) { --r:225deg; --delay:1.03s; }
+    .petal:nth-child(7) { --r:270deg; --delay:1.14s; }
+    .petal:nth-child(8) { --r:315deg; --delay:1.25s; }
+    .heart-center { position:absolute; left:50%; top:48%; z-index:3; width:67px; height:67px; display:grid; place-items:center; margin:-33px 0 0 -33px; border:1px solid #fff7d3; border-radius:50%; color:#a72d5b; font-size:29px; background:radial-gradient(circle at 35% 27%,#fff6cf,#efb464 76%,#d47c52); box-shadow:inset 0 2px 9px #fff9d5,0 6px 22px #a54e633d; opacity:0; transform:scale(.2); animation:centerBloom .7s cubic-bezier(.2,.8,.2,1.2) 1.27s forwards; }
+    .hint { margin:0; color:#9b7588; font:500 12px/1.6 ui-sans-serif,system-ui,sans-serif; letter-spacing:.08em; animation:softIn .8s ease-out 1.65s both; }
+    .signature { margin:23px 0 0; color:#b07d91; font:400 11px ui-sans-serif,system-ui,sans-serif; letter-spacing:.14em; animation:softIn .8s ease-out 1.8s both; }
+    .firefly { position:absolute; width:5px; height:5px; border-radius:50%; background:#fff8d9; box-shadow:0 0 12px 4px #e9ba7390; opacity:0; animation:float var(--duration,6s) ease-in-out infinite; animation-delay:var(--delay,0s); pointer-events:none; }
+    .firefly.one { left:14%; top:31%; --duration:5.6s; }
+    .firefly.two { left:81%; top:37%; --duration:7s; --delay:1s; }
+    .firefly.three { left:20%; top:67%; --duration:6.2s; --delay:2s; }
+    .firefly.four { left:78%; top:72%; --duration:5s; --delay:.7s; }
+    .note-backdrop { position:fixed; inset:0; z-index:5; display:grid; place-items:center; padding:22px; background:#40213a42; backdrop-filter:blur(9px); opacity:0; visibility:hidden; transition:opacity .3s,visibility .3s; }
+    .note-backdrop.open { opacity:1; visibility:visible; }
+    .note { width:min(100%,390px); position:relative; padding:38px 30px 34px; border:1px solid #fff9f2; border-radius:26px; text-align:center; background:linear-gradient(145deg,#fffaf5,#ffedf2 70%,#f5e8fb); box-shadow:0 22px 70px #562b4430; transform:translateY(12px) scale(.97); transition:transform .35s cubic-bezier(.2,.8,.2,1); }
+    .open .note { transform:translateY(0) scale(1); }
+    .note-flower { margin:0 0 12px; color:#db5c82; font-size:28px; }
+    .note h2 { margin:0 0 11px; color:#612947; font-size:28px; font-weight:400; }
+    .note p { margin:0; color:#815c70; font:400 16px/1.75 ui-sans-serif,system-ui,sans-serif; }
+    .close { position:absolute; right:13px; top:13px; display:grid; place-items:center; width:37px; height:37px; border:0; border-radius:50%; color:#7e536c; background:#6e34520d; font-size:22px; cursor:pointer; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    @keyframes petalBloom { 0%{opacity:0;transform:rotate(var(--r)) scale(.02)} 70%{opacity:1;transform:rotate(var(--r)) scale(1.08)} 100%{opacity:1;transform:rotate(var(--r)) scale(1)} }
+    @keyframes centerBloom { to{opacity:1;transform:scale(1)} }
+    @keyframes stemGrow { from{transform:scaleY(0) rotate(4deg)} to{transform:scaleY(1) rotate(4deg)} }
+    @keyframes leafOpen { to{transform:scale(1)} }
+    @keyframes softIn { from{opacity:0;transform:translateY(10px);filter:blur(3px)} to{opacity:1;transform:translateY(0);filter:blur(0)} }
+    @keyframes glimmer { from{opacity:.28;transform:translateY(0)} to{opacity:.7;transform:translateY(-5px)} }
+    @keyframes breath { 0%,100%{opacity:.55;transform:scale(.88)} 50%{opacity:1;transform:scale(1.08)} }
+    @keyframes float { 0%,100%{opacity:0;transform:translate(0,8px) scale(.6)} 40%{opacity:.85;transform:translate(10px,-14px) scale(1)} 70%{opacity:.35;transform:translate(-8px,-26px) scale(.7)} }
+    @media (max-height:760px) { .card{min-height:650px}.flower-stage{height:350px;width:min(100%,360px)}.petal{width:70px;height:126px;margin-top:-120px;margin-left:-35px}.flower-stage::before{top:34%;width:225px;height:225px}.stem{height:40%}.leaf.left{top:68%}.leaf.right{top:76%} }
+    @media (max-width:440px) { .card{min-height:680px;padding-inline:8px}.flower-stage{height:360px}.petal{width:68px;height:126px;margin-top:-120px;margin-left:-34px}.flower-stage::before{width:220px;height:220px} }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important} }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="glow" aria-hidden="true"></div>
+    <span class="firefly one" aria-hidden="true"></span><span class="firefly two" aria-hidden="true"></span><span class="firefly three" aria-hidden="true"></span><span class="firefly four" aria-hidden="true"></span>
+    <section class="card" aria-labelledby="title">
+      <p class="eyebrow">с любовью, только для тебя</p>
+      <h1 id="title">Ты — моё любимое чудо</h1>
+      <p class="intro">Я собрал для тебя маленький цветок.<br>Нажми на лепесток — внутри есть кое-что важное.</p>
+      <div class="flower-stage" aria-label="Цветок с признаниями на лепестках">
+        <div class="stem" aria-hidden="true"></div><span class="leaf left" aria-hidden="true"></span><span class="leaf right" aria-hidden="true"></span>
+        <div class="petals">
+          <button class="petal" type="button" aria-label="Открыть признание на лепестке" data-note="Твоя улыбка — мой любимый свет."></button>
+          <button class="petal" type="button" aria-label="Открыть признание на лепестке" data-note="Ты умеешь делать обычный день особенным."></button>
+          <button class="petal" type="button" aria-label="Открыть признание на лепестке" data-note="Рядом с тобой даже тишина становится уютной."></button>
+          <button class="petal" type="button" aria-label="Открыть признание на лепестке" data-note="Мне нравится быть твоим человеком."></button>
+          <button class="petal" type="button" aria-label="Открыть признание на лепестке" data-note="Я бы снова и снова выбирал тебя."></button>
+          <button class="petal" type="button" aria-label="Открыть признание на лепестке" data-note="С тобой в мире всегда немного больше тепла."></button>
+          <button class="petal" type="button" aria-label="Открыть признание на лепестке" data-note="Ты — моё самое красивое совпадение."></button>
+          <button class="petal" type="button" aria-label="Открыть признание на лепестке" data-note="Люблю наши маленькие моменты — и все, что ещё впереди."></button>
+        </div>
+        <div class="heart-center" aria-hidden="true">♥</div>
+      </div>
+      <p class="hint">выбери любой лепесток</p>
+      <p class="signature">один цветок — много причин любить тебя</p>
+    </section>
+  </main>
+  <div class="note-backdrop" id="noteBackdrop" role="dialog" aria-modal="true" aria-labelledby="noteTitle" aria-hidden="true">
+    <section class="note">
+      <button class="close" id="closeNote" type="button" aria-label="Закрыть">×</button>
+      <div class="note-flower" aria-hidden="true">✿</div>
+      <h2 id="noteTitle">Для тебя</h2>
+      <p id="noteText"></p>
+    </section>
+  </div>
+  <div class="sr-only" id="announcement" aria-live="polite"></div>
+  <script>
+    const backdrop = document.getElementById('noteBackdrop');
+    const noteText = document.getElementById('noteText');
+    const closeButton = document.getElementById('closeNote');
+    let lastFocus;
+    function showNote(text, trigger) {
+      lastFocus = trigger;
+      noteText.textContent = text;
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden','false');
+      closeButton.focus();
+    }
+    function closeNote() {
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden','true');
+      if (lastFocus) lastFocus.focus();
+    }
+    document.querySelectorAll('.petal').forEach(petal => {
+      petal.addEventListener('click', () => showNote(petal.dataset.note, petal));
+      petal.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showNote(petal.dataset.note, petal); }
+      });
+    });
+    closeButton.addEventListener('click', closeNote);
+    backdrop.addEventListener('click', event => { if (event.target === backdrop) closeNote(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && backdrop.classList.contains('open')) closeNote(); });
+  </script>
+</body>
+</html>
